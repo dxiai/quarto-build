@@ -18,6 +18,12 @@ case ${COMMAND} in
         echo "ERROR: This is an ephermal container. The quarto installation cannot be changed."
         exit 1
         ;;
+    preview)
+        PARAMETERS="--port 5481 --host 0.0.0.0 --no-browser"
+         ;;
+    serve)
+        PARAMETERS="--port 5481 --host 0.0.0.0"
+        ;;
     *)
         ;;
 esac
