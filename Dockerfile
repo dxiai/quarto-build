@@ -26,5 +26,9 @@ RUN curl -o quarto.deb -L \
     apt clean && \
     apt autoremove 
 
+COPY --chmod=755 tools/* /opt/quarto/bin/
+
 WORKDIR /quarto
+
+ENTRYPOINT [ "/opt/quarto/bin/entrypoint.sh" ]
 
