@@ -4,7 +4,28 @@ COMMAND=$1
 
 shift
 
-echo ${COMMAND}
+# echo ${COMMAND}
+
+export GIT_CONFIG_GLOBAL=/config/git/config
+export XDG_CONFIG_HOME=/config
+
+git config -f /config/git/config --add safe.directory /quarto
+
+(
+cat <<EOF
+
+[credential]
+    helper =
+    helper = "/opt/quarto/bin/git-helper.sh"
+EOF
+) >> /config/git/config
+
+if [[ -f /config/gitconfig ]]
+then
+    cat /config/gitconfig >> /config/git/config
+fi
+
+
 
 if [[ -z ${COMMAND} ]]
 then
@@ -26,31 +47,18 @@ case ${COMMAND} in
         ;;
     publish)
         # check if gitconfig and gitcredentials exist
-        if [[ ! -f /etc/gitconfig ]]
+        if [[ ! -f /config/gitconfig ]]
         then
-            echo "ERROR: /etc/gitconfig is missing. Mount your git config to the container."
+            echo "ERROR: /config/gitconfig is missing. Mount your git config to the container."
             exit 1
-        elif [[ ! -f /etc/gitcredentials ]]
+        elif [[ ! -f /config/gitcredentials ]]
         then
-            echo "ERROR: /etc/gitcredentials is missing. Mount your credentials file to the container."
+            echo "ERROR: /config/gitcredentials is missing. Mount your credentials file to the container."
             exit 1
-        elif (( $(cat /etc/gitcredentials | wc -l) == 0 ))
+        elif (( $(cat /config/gitcredentials | wc -l) == 0 ))
         then
-            echo "ERROR: /etc/gitcredentials is empty."
+            echo "ERROR: /config/gitcredentials is empty."
             exit 1
-        fi
-
-        GC_HAS_CREDS=$(grep credentials /etc/gitconfig)
-        if [[ -z ${GC_HAS_CREDS} ]]
-        then 
-            # add credentials section to gitconfig
-            (
-            cat <<EOF
-[credentials]
-    helper =
-    helper = !/opt/quarto/bin/git-helper.sh
-EOF
-            ) >> /etc/gitconfig
         fi
         ;;
     *)
