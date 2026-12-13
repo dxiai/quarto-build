@@ -26,6 +26,8 @@ RUN curl -o quarto.deb -L \
     apt clean && \
     apt autoremove 
 
+RUN mkdir -p /config/git
+
 COPY --chmod=755 tools/* /opt/quarto/bin/
 
 WORKDIR /quarto
