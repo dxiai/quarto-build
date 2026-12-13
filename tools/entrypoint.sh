@@ -24,6 +24,35 @@ case ${COMMAND} in
     serve)
         PARAMETERS="--port 5481 --host 0.0.0.0"
         ;;
+    publish)
+        # check if gitconfig and gitcredentials exist
+        if [[ ! -f /etc/gitconfig ]]
+        then
+            echo "ERROR: /etc/gitconfig is missing. Mount your git config to the container."
+            exit 1
+        elif [[ ! -f /etc/gitcredentials ]]
+        then
+            echo "ERROR: /etc/gitcredentials is missing. Mount your credentials file to the container."
+            exit 1
+        elif (( $(cat /etc/gitcredentials | wc -l) == 0 ))
+        then
+            echo "ERROR: /etc/gitcredentials is empty."
+            exit 1
+        fi
+
+        GC_HAS_CREDS=$(grep credentials /etc/gitconfig)
+        if [[ -z ${GC_HAS_CREDS} ]]
+        then 
+            # add credentials section to gitconfig
+            (
+            cat <<EOF
+[credentials]
+    helper =
+    helper = !/opt/quarto/bin/git-helper
+EOF
+            ) >> /etc/gitconfig
+        fi
+        ;;
     *)
         ;;
 esac
