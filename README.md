@@ -21,13 +21,13 @@ docker pull ghcr.io/dxiai/quarto-build:latest
 For just building the site do
 
 ```
-docker run -it --rm -v ${QUARTO_REPO}:/workspace quarto-build quarto build
+docker run -it --rm -v ${QUARTO_REPO}:/quarto quarto-build quarto build
 ```
 
 For previewing quarto requires a port for the built in web-server.
 
 ```
-docker run -it --rm -p 5481:5481 -v ${QUARTO_REPO}:/workspace quarto-build quarto preview
+docker run -it --rm -p 5481:5481 -v ${QUARTO_REPO}:/quarto quarto-build quarto preview
 ```
 
 You can then access the preview via your web-browser using `http://localhost:5481`.
@@ -39,7 +39,7 @@ You can then access the preview via your web-browser using `http://localhost:548
 For publishing the site do 
 
 ```
-docker run -it --rm -v ${QUARTO_REPO}:/workspace \
+docker run -it --rm -v ${QUARTO_REPO}:/quarto \
                     -v ~/.gitconfig:/etc/gitconfig \
                     -v ~/.config/credentials:/etc/gitcredentials \
                     quarto-build quarto publish
@@ -70,6 +70,4 @@ The `git-helper` tool expects a git `credentials` file at the location
 https://username:access_token@github.com
 https://username:access_token@github-enterprise.com
 ```
-
-
 

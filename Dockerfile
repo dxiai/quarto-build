@@ -26,4 +26,5 @@ RUN curl -o quarto.deb -L \
     apt clean && \
     apt autoremove 
 
+WORKDIR /quarto
 
