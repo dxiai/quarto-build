@@ -48,7 +48,7 @@ case ${COMMAND} in
             cat <<EOF
 [credentials]
     helper =
-    helper = !/opt/quarto/bin/git-helper
+    helper = !/opt/quarto/bin/git-helper.sh
 EOF
             ) >> /etc/gitconfig
         fi
