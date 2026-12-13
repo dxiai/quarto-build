@@ -1,6 +1,6 @@
 # Quarto Build Container 
 
-Baseline image for building quarto documents locally 
+Preview, Build, and publish [ quarto ](https://quarto.org) documents locally 
 
 ## Installation
 
@@ -13,7 +13,7 @@ docker build -t quart-build .
 download from GHCR
 
 ```
-docker pull ghcr.io/dxiai/quarto-buildcontainer:latest
+docker pull ghcr.io/dxiai/quarto-build:latest
 ```
 
 ## Usage 
