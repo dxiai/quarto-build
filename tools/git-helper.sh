@@ -1,11 +1,13 @@
 #!/usr/bin/bash
 
 # CRED_FILE=credentials
-CRED_FILE=/etc/gitcredentials
+CRED_FILE=/config/gitcredentials
+
 COMMAND=$1
 
 if [[ -z ${COMMAND} ]]
 then
+    # echo "missing command" 1>&2 
     exit 1
 fi
 
@@ -22,8 +24,9 @@ USER=
 HOST= 
 
 while IFS= read -r line; do
-   lKEY=$(echo ${line} | cut -d= -f1)
-   lVAL=$(echo ${line} | cut -d= -f2)
+    # echo "got $line" 1>&2
+    lKEY=$(echo ${line} | cut -d= -f1)
+    lVAL=$(echo ${line} | cut -d= -f2)
 
    case ${lKEY} in 
        protocol)
@@ -32,7 +35,7 @@ while IFS= read -r line; do
                exit 0
            fi
            ;;
-       user)
+       username)
            USER=${lVAL}
            ;;
        host)
@@ -55,11 +58,13 @@ then
     exit 0
 fi
 
-USER=$(echo ${SRESULT} | cut -d: -f2 | tr -d /)
+# echo "got $SRESULT" 1>&2
+
+USER=$(echo ${SRESULT} | cut -d: -f2 | tr -d /)
 PASSWD=$(echo ${SRESULT} | cut -d: -f3 | cut -d@ -f1)
 
 echo "protocol=${PROTO}"
 echo "host=${HOST}"
-echo "user=${USER}"
+echo "username=${USER}"
 echo "password=${PASSWD}"
 
